@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { ShieldAlert, ShieldCheck, Shield } from 'lucide-react';
 
 function VendorManagement() {
   const [vendors, setVendors] = useState([]);
@@ -38,7 +39,7 @@ function VendorManagement() {
 
   return (
     <div>
-      <h1 style={{ marginBottom: '20px' }}>Vendor Management</h1>
+      <h1 style={{ marginBottom: '20px' }}>Vendor Management &amp; Risk Profiling</h1>
       
       <div className="card">
         <h3>Register New Vendor</h3>
@@ -62,23 +63,41 @@ function VendorManagement() {
       </div>
 
       <div className="card">
-        <h3>Active Vendors (from Database)</h3>
-        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+        <h3>Active Vendors with AI Risk Scoring</h3>
+        <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', marginTop: '15px' }}>
           <thead>
             <tr style={{ borderBottom: '2px solid #ecf0f1' }}>
-              <th>Company</th>
-              <th>Category</th>
-              <th>Contact</th>
-              <th>Status</th>
+              <th style={{ padding: '10px' }}>Company</th>
+              <th style={{ padding: '10px' }}>Category</th>
+              <th style={{ padding: '10px' }}>Risk Profile</th>
+              <th style={{ padding: '10px' }}>Status</th>
             </tr>
           </thead>
           <tbody>
             {vendors.map(v => (
-              <tr key={v._id}>
-                <td style={{ padding: '10px 0' }}>{v.company_name}</td>
-                <td>{v.category}</td>
-                <td>{v.email}</td>
-                <td><span style={{ background: '#2ecc71', color: 'white', padding: '3px 8px', borderRadius: '12px', fontSize: '12px' }}>{v.status}</span></td>
+              <tr key={v._id} style={{ borderBottom: '1px solid #eee' }}>
+                <td style={{ padding: '12px 10px' }}>
+                  <strong>{v.company_name}</strong><br/>
+                  <span style={{ fontSize: '12px', color: '#7f8c8d' }}>{v.email}</span>
+                </td>
+                <td style={{ padding: '10px' }}>{v.category}</td>
+                <td style={{ padding: '10px' }}>
+                  <span style={{ 
+                    background: v.risk_color + '22', 
+                    color: v.risk_color, 
+                    padding: '5px 12px', 
+                    borderRadius: '15px', 
+                    fontSize: '12px', 
+                    fontWeight: 'bold',
+                    border: `1px solid ${v.risk_color}`
+                  }}>
+                    {v.risk_score === 'Low Risk' ? <ShieldCheck size={14} style={{verticalAlign:'middle', marginRight:'5px'}}/> : <ShieldAlert size={14} style={{verticalAlign:'middle', marginRight:'5px'}}/>}
+                    {v.risk_score}
+                  </span>
+                </td>
+                <td style={{ padding: '10px' }}>
+                  <span style={{ background: '#2ecc71', color: 'white', padding: '3px 8px', borderRadius: '12px', fontSize: '12px' }}>{v.status}</span>
+                </td>
               </tr>
             ))}
           </tbody>
